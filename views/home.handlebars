@@ -1,0 +1,25 @@
+<form class="add-form" action="/todo" method="POST">
+	<input type="text" name="text" placeholder="What needs to be done?" required autofocus>
+	<button type="submit">Add Todo</button>
+</form>
+
+{{#if hasTodos}}
+	<div class="todo-list">
+		{{#each todos}}
+			<div class="todo-item">
+				<form action="/todo/{{this.id}}/update" method="POST">
+					<input type="hidden" name="completed" value="{{#if this.completed}}false{{else}}true{{/if}}">
+					<input type="checkbox" onChange="this.form.submit()" {{#if this.completed}}checked{{/if}}>
+				</form>
+				
+				<span class="todo-text {{#if this.completed}}completed{{/if}}">{{this.text}}</span>
+				
+				<form action="/todo/{{this.id}}/delete" method="POST">
+					<button type="submit" style="color: red;">Delete</button>
+				</form>
+			</div>
+		{{/each}}
+	</div>
+{{else}}
+	<p>No todos yet! Add one above.</p>
+{{/if}}
